@@ -1,0 +1,20 @@
+{
+  "name": "hotel-management-system",
+  "version": "1.0.0",
+  "description": "Hotel Management System Guest Registration Web App for Swan Solution Pvt. Ltd. (Assessment Module 8: JavaScript Essentials and Advanced)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "javascript",
+    "es6-classes",
+    "es6-modules",
+    "localstorage",
+    "form-validation",
+    "hotel-management"
+  ],
+  "author": "Swan Solution Pvt. Ltd.",
+  "license": "ISC"
+}

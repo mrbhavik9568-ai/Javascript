@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Registration | Swan Solution Hotel Management System</title>
+  <meta name="description" content="Digital Hotel Guest Registration Web Application developed for Swan Solution Pvt. Ltd. to eliminate paper-based check-in workflows.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Luxury Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-luxury sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-swan d-flex align-items-center" href="index.html">
+        <i class="bi bi-buildings-fill text-warning me-2 fs-4"></i>
+        <span>SWAN <span class="gold-accent">SUITES</span></span>
+      </a>
+      
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#hotelNavbar" aria-controls="hotelNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="hotelNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" aria-current="page" href="index.html">
+              <i class="bi bi-pencil-square me-1"></i> Guest Registration
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="view.html">
+              <i class="bi bi-table me-1"></i> View Submissions
+              <span class="badge navbar-badge ms-2" id="navbarGuestCountBadge">0 Registered</span>
+            </a>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-light border-warning-subtle" data-bs-toggle="modal" data-bs-target="#architectureModal">
+              <i class="bi bi-info-circle me-1"></i> Assessment Info
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header Section -->
+  <header class="hero-header">
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <div class="hero-badge">
+            <i class="bi bi-shield-check me-1"></i> Swan Solution Pvt. Ltd. • HMS Portal
+          </div>
+          <h1 class="hero-title">
+            Digital Guest <span>Registration</span>
+          </h1>
+          <p class="hero-subtitle mb-0">
+            Eliminating paper-based front desk operations with real-time validation, responsive Bootstrap architecture, and secure local registry management.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+          <a href="view.html" class="btn btn-outline-light rounded-pill px-4 py-2">
+            <i class="bi bi-journal-text me-2"></i> Open Submissions Log
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container my-4 flex-grow-1">
+    <div class="row justify-content-center">
+      <div class="col-xl-10 col-lg-11 col-12">
+
+        <!-- Card Container -->
+        <div class="registration-card">
+          <!-- Card Header -->
+          <div class="card-inner-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+              <h2 class="h4 fw-bold text-dark mb-1">
+                <i class="bi bi-person-badge text-warning me-2"></i>Guest Check-in Dossier
+              </h2>
+              <p class="text-muted small mb-0">Please fill out all mandatory fields below to complete guest registration.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-action="fill-sample" id="quickSampleBtn" title="Pre-fill sample guest information to test validation quickly">
+                <i class="bi bi-magic me-1"></i> Fill Demo Data
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-inner-body">
+
+            <!-- Reusable UI Message Box for Success / Error feedback -->
+            <div id="formAlertBox" class="alert d-none" role="alert"></div>
+
+            <!-- Guest Registration Form -->
+            <form id="guestRegistrationForm" novalidate autocomplete="off">
+              
+              <!-- Section 1: Guest Personal & Contact Details -->
+              <div class="gold-divider">
+                <span>1. Guest Contact & Identity</span>
+              </div>
+
+              <div class="row g-3">
+                <!-- 1. Full Name (Text) -->
+                <div class="col-md-6">
+                  <label for="fullName" class="form-label-custom">
+                    Full Name <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-person input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-custom" 
+                      id="fullName" 
+                      name="fullName" 
+                      placeholder="e.g. Alexander Vance"
+                      required
+                      minlength="3"
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Minimum 3 characters (letters and spaces).</div>
+                </div>
+
+                <!-- 2. Phone Number (Number/Tel) -->
+                <div class="col-md-6">
+                  <label for="phoneNumber" class="form-label-custom">
+                    Phone Number <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input 
+                      type="tel" 
+                      class="form-control form-control-custom" 
+                      id="phoneNumber" 
+                      name="phoneNumber" 
+                      placeholder="10-digit mobile number"
+                      maxlength="10"
+                      required
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Exactly 10 numeric digits (e.g. 9876543210).</div>
+                </div>
+
+                <!-- 3. Email Address (Email) -->
+                <div class="col-md-6">
+                  <label for="email" class="form-label-custom">
+                    Email Address <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input 
+                      type="email" 
+                      class="form-control form-control-custom" 
+                      id="email" 
+                      name="email" 
+                      placeholder="e.g. guest@domain.com"
+                      required
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Valid email address format with @ and domain.</div>
+                </div>
+
+                <!-- 5. Aadhar Card Number (Number) -->
+                <div class="col-md-6">
+                  <label for="aadharNumber" class="form-label-custom">
+                    Aadhar Card Number <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-credit-card-2-front input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-custom font-monospace" 
+                      id="aadharNumber" 
+                      name="aadharNumber" 
+                      placeholder="12-digit UIDAI number"
+                      maxlength="12"
+                      required
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Exactly 12 numeric digits required by Indian hotel regulations.</div>
+                </div>
+
+                <!-- 4. Address (Textarea) -->
+                <div class="col-12">
+                  <label for="address" class="form-label-custom">
+                    Residential Address <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group textarea-group">
+                    <i class="bi bi-geo-alt input-icon"></i>
+                    <textarea 
+                      class="form-control form-control-custom" 
+                      id="address" 
+                      name="address" 
+                      rows="3" 
+                      placeholder="Flat/House no., Street, City, State, Pincode"
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="form-text small text-muted">Complete residential address (minimum 5 characters).</div>
+                </div>
+              </div>
+
+              <!-- Section 2: Stay Itinerary & Booking Details -->
+              <div class="gold-divider mt-4">
+                <span>2. Stay Itinerary & Travel Details</span>
+              </div>
+
+              <div class="row g-3">
+                <!-- 6. Check In Date -->
+                <div class="col-md-4">
+                  <label for="checkInDate" class="form-label-custom">
+                    Check-in Date <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-calendar-check input-icon"></i>
+                    <input 
+                      type="date" 
+                      class="form-control form-control-custom" 
+                      id="checkInDate" 
+                      name="checkInDate" 
+                      required
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Future date validation (today or later).</div>
+                </div>
+
+                <!-- 6. Check Out Date -->
+                <div class="col-md-4">
+                  <label for="checkOutDate" class="form-label-custom">
+                    Check-out Date <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-calendar-x input-icon"></i>
+                    <input 
+                      type="date" 
+                      class="form-control form-control-custom" 
+                      id="checkOutDate" 
+                      name="checkOutDate" 
+                      required
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Must be on or after check-in date.</div>
+                </div>
+
+                <!-- 7. No of Adult (Number) -->
+                <div class="col-md-4">
+                  <label for="noOfAdults" class="form-label-custom">
+                    No of Adult Guests <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group">
+                    <i class="bi bi-people input-icon"></i>
+                    <input 
+                      type="number" 
+                      class="form-control form-control-custom" 
+                      id="noOfAdults" 
+                      name="noOfAdults" 
+                      min="1" 
+                      max="30"
+                      value="1" 
+                      placeholder="1"
+                      required
+                    >
+                  </div>
+                  <div class="form-text small text-muted">Number validation (integer minimum 1).</div>
+                </div>
+
+                <!-- 8. Purpose of visit (Textarea) -->
+                <div class="col-12">
+                  <label for="purposeOfVisit" class="form-label-custom">
+                    Purpose of Visit <span class="required-star">*</span>
+                  </label>
+                  <div class="input-icon-group textarea-group">
+                    <i class="bi bi-chat-left-dots input-icon"></i>
+                    <textarea 
+                      class="form-control form-control-custom" 
+                      id="purposeOfVisit" 
+                      name="purposeOfVisit" 
+                      rows="3" 
+                      placeholder="e.g. Corporate business conference, Family holiday, Transit..."
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="form-text small text-muted">Required field explaining guest visit intent.</div>
+                </div>
+              </div>
+
+              <!-- Form Action Buttons -->
+              <div class="d-flex flex-wrap align-items-center justify-content-between pt-4 mt-4 border-top gap-3">
+                <button type="button" class="btn btn-outline-hotel order-2 order-sm-1" data-action="reset-form" id="resetFormBtn">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Form
+                </button>
+                <div class="d-flex align-items-center gap-2 order-1 order-sm-2 ms-auto">
+                  <a href="view.html" class="btn btn-link text-decoration-none text-muted me-2 d-none d-md-inline">
+                    <i class="bi bi-eye me-1"></i> View Existing Submissions
+                  </a>
+                  <button type="submit" class="btn btn-gold px-4" id="submitRegistrationBtn">
+                    <i class="bi bi-check-circle-fill me-2"></i> Register Guest Now
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Assessment Architecture Modal -->
+  <div class="modal fade" id="architectureModal" tabindex="-1" aria-labelledby="architectureModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-dark text-white border-0 py-3 px-4">
+          <h5 class="modal-title fw-bold" id="architectureModalLabel">
+            <i class="bi bi-code-slash text-warning me-2"></i>Assessment Module 8 Architecture
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 bg-light">
+          <div class="card border-0 p-3 mb-3 bg-white shadow-sm">
+            <h6 class="fw-bold text-dark mb-2">Core Functionality Compliance:</h6>
+            <ul class="small mb-0 text-secondary">
+              <li><strong>ES6 Class CustomerFormHandler:</strong> Handles form validation, event delegation, localStorage persistence, and message box.</li>
+              <li><strong>Event Delegation:</strong> Form events (<code>input</code>, <code>focusout</code>, <code>click</code>) are captured at the form root level.</li>
+              <li><strong>Real-Time Validation:</strong> Live input checking on keystroke and field exit with descriptive feedback.</li>
+              <li><strong>Utility Storage Module:</strong> Modularized <code>getItem()</code>, <code>setItem()</code>, <code>deleteGuest()</code> with JSON handling.</li>
+              <li><strong>Bootstrap Grid:</strong> Fully responsive mobile-friendly form and submissions table.</li>
+            </ul>
+          </div>
+          <div class="card border-0 p-3 bg-white shadow-sm">
+            <h6 class="fw-bold text-dark mb-2">Reflective Thinking Questions Included:</h6>
+            <p class="small text-muted mb-0">
+              Detailed analytical responses covering API integration, error handling improvements, localStorage security implications, and PWA offline scalability are documented in <code>README.md</code>.
+            </p>
+          </div>
+        </div>
+        <div class="modal-footer bg-white border-0 py-3 px-4">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Hotel Footer -->
+  <footer class="hotel-footer">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-1">
+            <i class="bi bi-buildings-fill text-warning me-2"></i>
+            <span class="fw-bold text-white">Swan Solution Pvt. Ltd.</span>
+          </div>
+          <p class="small text-muted mb-0">Module 8: JavaScript Essentials and Advanced • Hotel Management System Assessment</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <div class="small">
+            <a href="index.html" class="me-3">Registration Form</a>
+            <a href="view.html" class="me-3">View Submissions</a>
+            <span class="text-secondary">•</span>
+            <span class="text-warning ms-3 font-monospace">ES6 Class Architecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- ES6 Modular Application Entry Point -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
